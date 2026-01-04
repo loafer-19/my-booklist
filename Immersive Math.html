@@ -1,0 +1,1454 @@
+
+<!-- saved from url=(0040)https://immersivemath.com/ila/index.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="emotion-insertion-point" content="">
+    <!-- to handle Swedish characters?! -->
+    
+    <meta name="viewport" content="width=device-width initial-scale=1.0, user-scalable=no">
+    <title>Immersive Math</title>
+    <!-- load our own css files -->
+    <link rel="stylesheet" href="./Immersive Math_files/la.css" type="text/css">
+    <!-- set up MathJax -->
+
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>immersivemath: Immersive Linear Algebra</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="./Immersive Math_files/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="./Immersive Math_files/jumbotron-narrow.css" rel="stylesheet">
+
+    <!-- Just for debugging purposes. Don't actually copy these 2 lines! -->
+    <!--[if lt IE 9]><script src="../assets/js/ie8-responsive-file-warning.js"></script><![endif]-->
+    <!-- Jacob: I dont know how to activate this code, perhaps it only
+                works with the more advanced compiled version of bootstrap.
+                It doesn't seem to hurt that this doesnt load though.
+    <script src="../../assets/js/ie-emulation-modes-warning.js"></scr   ipt>
+    -->
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+
+    <script async="" src="./Immersive Math_files/analytics.js.下载"></script><script type="text/x-mathjax-config;executed=true">
+    MathJax.Hub.Config(
+    {
+        tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]},
+    });
+    MathJax.Hub.Register.StartupHook("End",function ()
+    {
+        gHasLoaded = 0;
+        samResizeAllCanvases(true);
+    });
+    </script>
+    <script type="text/javascript" src="./Immersive Math_files/MathJax.js.下载"> </script>
+    <script src="./Immersive Math_files/samtimer.js.下载"></script>
+    <script src="./Immersive Math_files/samdraw.js.下载"></script>
+    <script src="./Immersive Math_files/samcamera.js.下载"></script>
+    <script src="./Immersive Math_files/samillustration3d.js.下载"></script>
+    <script src="./Immersive Math_files/samillustration3d_helper2d.js.下载"></script>
+    <script src="./Immersive Math_files/samillustration3d_helper3d.js.下载"></script>
+    <script src="./Immersive Math_files/samobject.js.下载"></script>
+    <script src="./Immersive Math_files/samhelper.js.下载"></script>
+    <script src="./Immersive Math_files/vec.js.下载"></script>
+    <script>
+        var gScaleFactor = 1;
+        function backingScale()
+        {
+            if('devicePixelRatio' in window && window.devicePixelRatio > 1) return window.devicePixelRatio;
+            else return 1;
+        }
+        function writeWidthOk()
+        {
+            var e = document.getElementById("id_width");
+            var w = samGetWindowWidth();
+            var s = backingScale();
+            if( s * w < 800)
+            {
+                e.innerHTML = "WARNING: this book has been optimized for browser width >=800. Current browser width: " + w*s;
+                e.style.color = "#ff0000";
+            }
+            else e.innerHTML = "";
+        }
+        function fCH99_InitShadows3DCanvas()
+        {
+            var canvas;
+            var illustration;
+            canvas = document.getElementById("shadows3D_canvas");
+            gSamFigures.push(canvas);
+            canvas.mSamObj = new SamObj(canvas);
+            canvas.mSamObj.mFigureNumber = "";
+            canvas.mSamObj.mIntroSpinAllowed = 0; // Forbid intro spinning
+
+            var far_away = 1.1;
+            illustration = new SamIllustration3DObj(canvas, -0.377, -0.3, +0.377, +0.175, false, -1.75, -1.40, 1.75, 1.5, 0.55);
+            var camera = new SamCameraObj(canvas,new Vec3(3.0*far_away, 5.0*far_away+0.8, 7.0*far_away), new Vec3(0.0, 1.0, 0.0), new Vec3(0.0, 0.3+0.8, 0.0), 1.0);
+
+            illustration.fSetupCameras([camera]);
+            camera.fSetCameraMovementType(CAMERA_ONLY_XY_ROTATION);
+
+            canvas.mSamObj.mSamIllustration3DObj = illustration;
+            illustration.mLabelPos = 0.;
+            illustration.mSquareSize = 0.0;
+            illustration.fSetupSimple2DEventListeners();      // no interaction on this one
+
+            // constant
+            var zero = illustration.fAdd1DPoint(0.0, false);
+            // plane equation
+            var S = illustration.fLazyAdd3DPoint(-1.3, 0.0, -1.0, false);
+            var N = illustration.fLazyAdd3DPoint(-1.3, 1.0, -1.0, false);
+
+            // light source
+            var lx = illustration.fAdd1DPoint(0.0,true);
+            var ly = illustration.fAdd1DPoint(2.0,true);
+            var lz = illustration.fAdd1DPoint(0.0,true);
+            var L  = illustration.fAdd3DPoint(lx, ly, lz);
+
+            // create plane points
+            var p1_idx = illustration.fLazyAdd3DPoint(-2.0, 0.0, -2.0, false);
+            var p2_idx = illustration.fLazyAdd3DPoint(+2.0, 0.0, -2.0, false);
+            var p3_idx = illustration.fLazyAdd3DPoint(+2.0, 0.0, +2.0, false);
+            var p4_idx = illustration.fLazyAdd3DPoint(-2.0, 0.0, +2.0, false);
+
+            // create and draw triangle (not using fLazyAdd3DPoint, since I need the ty-coords for intersection computations)
+            var t1x = illustration.fAdd1DPoint(-0.5,true);
+            var t1y = illustration.fAdd1DPoint(+0.6,true);
+            var t1z = illustration.fAdd1DPoint(+0.0,true);
+            var T1  = illustration.fAdd3DPoint(t1x, t1y, t1z);
+            var t2x = illustration.fAdd1DPoint(+0.5,true);
+            var t2y = illustration.fAdd1DPoint(+0.7+0.3,true);
+            var t2z = illustration.fAdd1DPoint(-0.5,true);
+            var T2  = illustration.fAdd3DPoint(t2x, t2y, t2z);
+            var t3x = illustration.fAdd1DPoint(+0.25,true);
+            var t3y = illustration.fAdd1DPoint(+0.55,true);
+            var t3z = illustration.fAdd1DPoint(+0.5,true);
+            var T3  = illustration.fAdd3DPoint(t3x, t3y, t3z);
+
+            // compute triangle center, TC
+            var T1T2      = illustration.fAdd3DVectors(T1, T2, false);
+            var T1T2T3    = illustration.fAdd3DVectors(T1T2, T3, false);
+            var one_third = illustration.fAdd1DPoint(0.3333333, false);
+            var TC        = illustration.fScalar3DMult(T1T2T3, one_third, false);
+
+            // since we use plane equation y=0, the solution is very simple: t = -ly / ( t1y-Ly )
+            var minus_ly =   illustration.fAddFunctionOfTwo1DPoints(zero, ly, SAM_FUNC_SUB, false);
+            var t1y_ly   =   illustration.fAddFunctionOfTwo1DPoints(t1y,  ly, SAM_FUNC_SUB, false);
+            var t2y_ly   =   illustration.fAddFunctionOfTwo1DPoints(t2y,  ly, SAM_FUNC_SUB, false);
+            var t3y_ly   =   illustration.fAddFunctionOfTwo1DPoints(t3y,  ly, SAM_FUNC_SUB, false);
+
+            var solution_t1 = illustration.fAddFunctionOfTwo1DPoints(minus_ly, t1y_ly, SAM_FUNC_DIV, false);
+            var solution_t2 = illustration.fAddFunctionOfTwo1DPoints(minus_ly, t2y_ly, SAM_FUNC_DIV, false);
+            var solution_t3 = illustration.fAddFunctionOfTwo1DPoints(minus_ly, t3y_ly, SAM_FUNC_DIV, false);
+
+            // prepare for computing the points of intersections...
+            var t1x_lx   =   illustration.fAddFunctionOfTwo1DPoints(t1x,  lx, SAM_FUNC_SUB, false);
+            var t2x_lx   =   illustration.fAddFunctionOfTwo1DPoints(t2x,  lx, SAM_FUNC_SUB, false);
+            var t3x_lx   =   illustration.fAddFunctionOfTwo1DPoints(t3x,  lx, SAM_FUNC_SUB, false);
+
+            var t1z_lz   =   illustration.fAddFunctionOfTwo1DPoints(t1z,  lz, SAM_FUNC_SUB, false);
+            var t2z_lz   =   illustration.fAddFunctionOfTwo1DPoints(t2z,  lz, SAM_FUNC_SUB, false);
+            var t3z_lz   =   illustration.fAddFunctionOfTwo1DPoints(t3z,  lz, SAM_FUNC_SUB, false);
+
+            var t1d1x = illustration.fAddFunctionOfTwo1DPoints(solution_t1,  t1x_lx, SAM_FUNC_MUL, false);
+            var t1d1y = illustration.fAddFunctionOfTwo1DPoints(solution_t1,  t1y_ly, SAM_FUNC_MUL, false);
+            var t1d1z = illustration.fAddFunctionOfTwo1DPoints(solution_t1,  t1z_lz, SAM_FUNC_MUL, false);
+
+            var t2d2x = illustration.fAddFunctionOfTwo1DPoints(solution_t2,  t2x_lx, SAM_FUNC_MUL, false);
+            var t2d2y = illustration.fAddFunctionOfTwo1DPoints(solution_t2,  t2y_ly, SAM_FUNC_MUL, false);
+            var t2d2z = illustration.fAddFunctionOfTwo1DPoints(solution_t2,  t2z_lz, SAM_FUNC_MUL, false);
+
+            var t3d3x = illustration.fAddFunctionOfTwo1DPoints(solution_t3,  t3x_lx, SAM_FUNC_MUL, false);
+            var t3d3y = illustration.fAddFunctionOfTwo1DPoints(solution_t3,  t3y_ly, SAM_FUNC_MUL, false);
+            var t3d3z = illustration.fAddFunctionOfTwo1DPoints(solution_t3,  t3z_lz, SAM_FUNC_MUL, false);
+
+            // compute the intersection points
+            var r1x = illustration.fAddFunctionOfTwo1DPoints(t1d1x, lx, SAM_FUNC_ADD, false);
+            var r1y = illustration.fAddFunctionOfTwo1DPoints(t1d1y, ly, SAM_FUNC_ADD, false);
+            var r1z = illustration.fAddFunctionOfTwo1DPoints(t1d1z, lz, SAM_FUNC_ADD, false);
+
+            var r2x = illustration.fAddFunctionOfTwo1DPoints(t2d2x, lx, SAM_FUNC_ADD, false);
+            var r2y = illustration.fAddFunctionOfTwo1DPoints(t2d2y, ly, SAM_FUNC_ADD, false);
+            var r2z = illustration.fAddFunctionOfTwo1DPoints(t2d2z, lz, SAM_FUNC_ADD, false);
+
+            var r3x = illustration.fAddFunctionOfTwo1DPoints(t3d3x, lx, SAM_FUNC_ADD, false);
+            var r3y = illustration.fAddFunctionOfTwo1DPoints(t3d3y, ly, SAM_FUNC_ADD, false);
+            var r3z = illustration.fAddFunctionOfTwo1DPoints(t3d3z, lz, SAM_FUNC_ADD, false);
+            var R1  = illustration.fAdd3DPoint(r1x, r1y, r1z);
+            var R2  = illustration.fAdd3DPoint(r2x, r2y, r2z);
+            var R3  = illustration.fAdd3DPoint(r3x, r3y, r3z);
+
+            //================================ DRAW STUFF ==========================
+            illustration.fAdd3DPolygonDepthCueLines([p1_idx,p2_idx,p3_idx,p4_idx], 1.0, 2.5, PLANE_BORDER_COLOR, PLANE_COLOR_ALPHA, true);
+
+            // draw the intersection points...
+            var R1_c = illustration.fAdd3DCirclePixelRadius(R1, 4, 0.0, BLACK_COLOR, BLACK_COLOR, true);
+            var R2_c = illustration.fAdd3DCirclePixelRadius(R2, 4, 0.0, BLACK_COLOR, BLACK_COLOR, true);
+            var R3_c = illustration.fAdd3DCirclePixelRadius(R3, 4, 0.0, BLACK_COLOR, BLACK_COLOR, true);
+
+            // create animated dashed lines from the triangle vertices down to the intersection points...
+            var zero_dashed_line1 = illustration.fAdd3DLine(T1, T1, GRAY_COLOR, 1, false, true, 6.0 ,3.0);
+            var zero_dashed_line2 = illustration.fAdd3DLine(T2, T2, GRAY_COLOR, 1, false, true, 6.0 ,3.0);
+            var zero_dashed_line3 = illustration.fAdd3DLine(T3, T3, GRAY_COLOR, 1, false, true, 6.0 ,3.0);
+            var dashed_line1 = illustration.fAdd3DLine(T1, R1, GRAY_COLOR, 1, false, true, 6.0 ,3.0);
+            var dashed_line2 = illustration.fAdd3DLine(T2, R2, GRAY_COLOR, 1, false, true, 6.0 ,3.0);
+            var dashed_line3 = illustration.fAdd3DLine(T3, R3, GRAY_COLOR, 1, false, true, 6.0 ,3.0);
+
+            var dashed_anim1 = illustration.fAddAnimated3DLine(zero_dashed_line1, dashed_line1, 1000, 1, SAM_INTERPOLATION_SMOOTHSTEP, true);
+            var dashed_anim2 = illustration.fAddAnimated3DLine(zero_dashed_line2, dashed_line2, 1000, 1, SAM_INTERPOLATION_SMOOTHSTEP, true);
+            var dashed_anim3 = illustration.fAddAnimated3DLine(zero_dashed_line3, dashed_line3, 1000, 1, SAM_INTERPOLATION_SMOOTHSTEP, true);
+
+            // draw shadow triangle
+            var shadow = illustration.fAdd3DPolygon([R1, R2, R3], 0, BLACK_COLOR, "rgba(100,100,100,0.5)", true);
+
+            // draw triangle
+            illustration.fAdd3DPolygon([T1, T2, T3], 1, BLACK_COLOR, "rgb(255,200,100)", true);
+
+            // create ray directions with animation (so create zero vectors as well)
+            var zero_line = illustration.fAdd3DLine(L, L, HIGHLIGHT_VECTOR_COLOR, 2, true, false, 6.0 ,3.0);
+            var R1l = illustration.fAdd3DLine(L, T1, HIGHLIGHT_VECTOR_COLOR, 2, true, false, 6.0 ,3.0);
+            var R2l = illustration.fAdd3DLine(L, T2, HIGHLIGHT_VECTOR_COLOR, 2, true, false, 6.0 ,3.0);
+            var R3l = illustration.fAdd3DLine(L, T3, HIGHLIGHT_VECTOR_COLOR, 2, true, false, 6.0 ,3.0);
+            var anim_R1 = illustration.fAddAnimated3DLine(zero_line, R1l, 1000, 1, SAM_INTERPOLATION_SMOOTHSTEP, true);
+            var anim_R2 = illustration.fAddAnimated3DLine(zero_line, R2l, 1000, 1, SAM_INTERPOLATION_SMOOTHSTEP, true);
+            var anim_R3 = illustration.fAddAnimated3DLine(zero_line, R3l, 1000, 1, SAM_INTERPOLATION_SMOOTHSTEP, true);
+
+            illustration.fAdd3DCirclePixelRadius(L, 6, 1.0, BLACK_COLOR, "rgb(255,255,100)", true);
+
+            var zero_offset = illustration.fLazyAdd2DPoint(0,0,false);
+            var dx_offset = illustration.fLazyAdd2DPoint(10,0,false);
+            var txt_offset, obj;
+            illustration.fAdd3DCirclePixelRadius(T1,3,0,BLACK_COLOR, GRAY_COLOR, true);
+            illustration.fAdd3DCirclePixelRadius(T2,3,0,BLACK_COLOR, GRAY_COLOR, true);
+            illustration.fAdd3DCirclePixelRadius(T3,3,0,BLACK_COLOR, GRAY_COLOR, true);
+            // Make sure this rotates around x-axis from the beginning.
+            canvas.mSamObj.mIsRotating = 1;
+        }
+
+        function onLoad()
+        {
+            computeScaledSizes();
+            writeWidthOk();
+            gScaleFactor = backingScale();
+            fCH99_InitShadows3DCanvas();
+            window.onscroll = samOnScrollAllCanvases;
+        }
+        function onResize()
+        {
+            writeWidthOk();
+            samResizeAllCanvases(true);
+        }
+    </script>
+    <script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+      ga('create', 'UA-67249736-1', 'auto');
+      ga('send', 'pageview');
+    </script>
+
+<style type="text/css">.MathJax_Hover_Frame {border-radius: .25em; -webkit-border-radius: .25em; -moz-border-radius: .25em; -khtml-border-radius: .25em; box-shadow: 0px 0px 15px #83A; -webkit-box-shadow: 0px 0px 15px #83A; -moz-box-shadow: 0px 0px 15px #83A; -khtml-box-shadow: 0px 0px 15px #83A; border: 1px solid #A6D ! important; display: inline-block; position: absolute}
+.MathJax_Menu_Button .MathJax_Hover_Arrow {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 4px; -webkit-border-radius: 4px; -moz-border-radius: 4px; -khtml-border-radius: 4px; font-family: 'Courier New',Courier; font-size: 9px; color: #F0F0F0}
+.MathJax_Menu_Button .MathJax_Hover_Arrow span {display: block; background-color: #AAA; border: 1px solid; border-radius: 3px; line-height: 0; padding: 4px}
+.MathJax_Hover_Arrow:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_Hover_Arrow:hover span {background-color: #CCC!important}
+</style><style type="text/css">#MathJax_About {position: fixed; left: 50%; width: auto; text-align: center; border: 3px outset; padding: 1em 2em; background-color: #DDDDDD; color: black; cursor: default; font-family: message-box; font-size: 120%; font-style: normal; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; border-radius: 15px; -webkit-border-radius: 15px; -moz-border-radius: 15px; -khtml-border-radius: 15px; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_About.MathJax_MousePost {outline: none}
+.MathJax_Menu {position: absolute; background-color: white; color: black; width: auto; padding: 2px; border: 1px solid #CCCCCC; margin: 0; cursor: default; font: menu; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; z-index: 201; box-shadow: 0px 10px 20px #808080; -webkit-box-shadow: 0px 10px 20px #808080; -moz-box-shadow: 0px 10px 20px #808080; -khtml-box-shadow: 0px 10px 20px #808080; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+.MathJax_MenuItem {padding: 2px 2em; background: transparent}
+.MathJax_MenuArrow {position: absolute; right: .5em; padding-top: .25em; color: #666666; font-size: .75em}
+.MathJax_MenuActive .MathJax_MenuArrow {color: white}
+.MathJax_MenuArrow.RTL {left: .5em; right: auto}
+.MathJax_MenuCheck {position: absolute; left: .7em}
+.MathJax_MenuCheck.RTL {right: .7em; left: auto}
+.MathJax_MenuRadioCheck {position: absolute; left: 1em}
+.MathJax_MenuRadioCheck.RTL {right: 1em; left: auto}
+.MathJax_MenuLabel {padding: 2px 2em 4px 1.33em; font-style: italic}
+.MathJax_MenuRule {border-top: 1px solid #CCCCCC; margin: 4px 1px 0px}
+.MathJax_MenuDisabled {color: GrayText}
+.MathJax_MenuActive {background-color: Highlight; color: HighlightText}
+.MathJax_MenuDisabled:focus, .MathJax_MenuLabel:focus {background-color: #E8E8E8}
+.MathJax_ContextMenu:focus {outline: none}
+.MathJax_ContextMenu .MathJax_MenuItem:focus {outline: none}
+#MathJax_AboutClose {top: .2em; right: .2em}
+.MathJax_Menu .MathJax_MenuClose {top: -10px; left: -10px}
+.MathJax_MenuClose {position: absolute; cursor: pointer; display: inline-block; border: 2px solid #AAA; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; font-family: 'Courier New',Courier; font-size: 24px; color: #F0F0F0}
+.MathJax_MenuClose span {display: block; background-color: #AAA; border: 1.5px solid; border-radius: 18px; -webkit-border-radius: 18px; -moz-border-radius: 18px; -khtml-border-radius: 18px; line-height: 0; padding: 8px 0 6px}
+.MathJax_MenuClose:hover {color: white!important; border: 2px solid #CCC!important}
+.MathJax_MenuClose:hover span {background-color: #CCC!important}
+.MathJax_MenuClose:hover:focus {outline: none}
+</style><style type="text/css">.MathJax_Preview .MJXf-math {color: inherit!important}
+</style><style type="text/css">.MJX_Assistive_MathML {position: absolute!important; top: 0; left: 0; clip: rect(1px, 1px, 1px, 1px); padding: 1px 0 0 0!important; border: 0!important; height: 1px!important; width: 1px!important; overflow: hidden!important; display: block!important; -webkit-touch-callout: none; -webkit-user-select: none; -khtml-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none}
+.MJX_Assistive_MathML.MJX_Assistive_MathML_Block {width: 100%!important}
+</style><style type="text/css">#MathJax_Zoom {position: absolute; background-color: #F0F0F0; overflow: auto; display: block; z-index: 301; padding: .5em; border: 1px solid black; margin: 0; font-weight: normal; font-style: normal; text-align: left; text-indent: 0; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; -webkit-box-sizing: content-box; -moz-box-sizing: content-box; box-sizing: content-box; box-shadow: 5px 5px 15px #AAAAAA; -webkit-box-shadow: 5px 5px 15px #AAAAAA; -moz-box-shadow: 5px 5px 15px #AAAAAA; -khtml-box-shadow: 5px 5px 15px #AAAAAA; filter: progid:DXImageTransform.Microsoft.dropshadow(OffX=2, OffY=2, Color='gray', Positive='true')}
+#MathJax_ZoomOverlay {position: absolute; left: 0; top: 0; z-index: 300; display: inline-block; width: 100%; height: 100%; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+#MathJax_ZoomFrame {position: relative; display: inline-block; height: 0; width: 0}
+#MathJax_ZoomEventTrap {position: absolute; left: 0; top: 0; z-index: 302; display: inline-block; border: 0; padding: 0; margin: 0; background-color: white; opacity: 0; filter: alpha(opacity=0)}
+</style><style type="text/css">.MathJax_Preview {color: #888}
+#MathJax_Message {position: fixed; left: 1em; bottom: 1.5em; background-color: #E6E6E6; border: 1px solid #959595; margin: 0px; padding: 2px 8px; z-index: 102; color: black; font-size: 80%; width: auto; white-space: nowrap}
+#MathJax_MSIE_Frame {position: absolute; top: 0; left: 0; width: 0px; z-index: 101; border: 0px; margin: 0px; padding: 0px}
+.MathJax_Error {color: #CC0000; font-style: italic}
+</style><style type="text/css">.MJXp-script {font-size: .8em}
+.MJXp-right {-webkit-transform-origin: right; -moz-transform-origin: right; -ms-transform-origin: right; -o-transform-origin: right; transform-origin: right}
+.MJXp-bold {font-weight: bold}
+.MJXp-italic {font-style: italic}
+.MJXp-scr {font-family: MathJax_Script,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-frak {font-family: MathJax_Fraktur,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-sf {font-family: MathJax_SansSerif,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-cal {font-family: MathJax_Caligraphic,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-mono {font-family: MathJax_Typewriter,'Times New Roman',Times,STIXGeneral,serif}
+.MJXp-largeop {font-size: 150%}
+.MJXp-largeop.MJXp-int {vertical-align: -.2em}
+.MJXp-math {display: inline-block; line-height: 1.2; text-indent: 0; font-family: 'Times New Roman',Times,STIXGeneral,serif; white-space: nowrap; border-collapse: collapse}
+.MJXp-display {display: block; text-align: center; margin: 1em 0}
+.MJXp-math span {display: inline-block}
+.MJXp-box {display: block!important; text-align: center}
+.MJXp-box:after {content: " "}
+.MJXp-rule {display: block!important; margin-top: .1em}
+.MJXp-char {display: block!important}
+.MJXp-mo {margin: 0 .15em}
+.MJXp-mfrac {margin: 0 .125em; vertical-align: .25em}
+.MJXp-denom {display: inline-table!important; width: 100%}
+.MJXp-denom > * {display: table-row!important}
+.MJXp-surd {vertical-align: top}
+.MJXp-surd > * {display: block!important}
+.MJXp-script-box > *  {display: table!important; height: 50%}
+.MJXp-script-box > * > * {display: table-cell!important; vertical-align: top}
+.MJXp-script-box > *:last-child > * {vertical-align: bottom}
+.MJXp-script-box > * > * > * {display: block!important}
+.MJXp-mphantom {visibility: hidden}
+.MJXp-munderover, .MJXp-munder {display: inline-table!important}
+.MJXp-over {display: inline-block!important; text-align: center}
+.MJXp-over > * {display: block!important}
+.MJXp-munderover > *, .MJXp-munder > * {display: table-row!important}
+.MJXp-mtable {vertical-align: .25em; margin: 0 .125em}
+.MJXp-mtable > * {display: inline-table!important; vertical-align: middle}
+.MJXp-mtr {display: table-row!important}
+.MJXp-mtd {display: table-cell!important; text-align: center; padding: .5em 0 0 .5em}
+.MJXp-mtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-mlabeledtr {display: table-row!important}
+.MJXp-mlabeledtr > .MJXp-mtd:first-child {padding-left: 0}
+.MJXp-mlabeledtr:first-child > .MJXp-mtd {padding-top: 0}
+.MJXp-merror {background-color: #FFFF88; color: #CC0000; border: 1px solid #CC0000; padding: 1px 3px; font-style: normal; font-size: 90%}
+.MJXp-scale0 {-webkit-transform: scaleX(.0); -moz-transform: scaleX(.0); -ms-transform: scaleX(.0); -o-transform: scaleX(.0); transform: scaleX(.0)}
+.MJXp-scale1 {-webkit-transform: scaleX(.1); -moz-transform: scaleX(.1); -ms-transform: scaleX(.1); -o-transform: scaleX(.1); transform: scaleX(.1)}
+.MJXp-scale2 {-webkit-transform: scaleX(.2); -moz-transform: scaleX(.2); -ms-transform: scaleX(.2); -o-transform: scaleX(.2); transform: scaleX(.2)}
+.MJXp-scale3 {-webkit-transform: scaleX(.3); -moz-transform: scaleX(.3); -ms-transform: scaleX(.3); -o-transform: scaleX(.3); transform: scaleX(.3)}
+.MJXp-scale4 {-webkit-transform: scaleX(.4); -moz-transform: scaleX(.4); -ms-transform: scaleX(.4); -o-transform: scaleX(.4); transform: scaleX(.4)}
+.MJXp-scale5 {-webkit-transform: scaleX(.5); -moz-transform: scaleX(.5); -ms-transform: scaleX(.5); -o-transform: scaleX(.5); transform: scaleX(.5)}
+.MJXp-scale6 {-webkit-transform: scaleX(.6); -moz-transform: scaleX(.6); -ms-transform: scaleX(.6); -o-transform: scaleX(.6); transform: scaleX(.6)}
+.MJXp-scale7 {-webkit-transform: scaleX(.7); -moz-transform: scaleX(.7); -ms-transform: scaleX(.7); -o-transform: scaleX(.7); transform: scaleX(.7)}
+.MJXp-scale8 {-webkit-transform: scaleX(.8); -moz-transform: scaleX(.8); -ms-transform: scaleX(.8); -o-transform: scaleX(.8); transform: scaleX(.8)}
+.MJXp-scale9 {-webkit-transform: scaleX(.9); -moz-transform: scaleX(.9); -ms-transform: scaleX(.9); -o-transform: scaleX(.9); transform: scaleX(.9)}
+.MathJax_PHTML .noError {vertical-align: ; font-size: 90%; text-align: left; color: black; padding: 1px 3px; border: 1px solid}
+</style><style type="text/css">.MathJax_SVG_Display {text-align: center; margin: 1em 0em; position: relative; display: block!important; text-indent: 0; max-width: none; max-height: none; min-width: 0; min-height: 0; width: 100%}
+.MathJax_SVG .MJX-monospace {font-family: monospace}
+.MathJax_SVG .MJX-sans-serif {font-family: sans-serif}
+#MathJax_SVG_Tooltip {background-color: InfoBackground; color: InfoText; border: 1px solid black; box-shadow: 2px 2px 5px #AAAAAA; -webkit-box-shadow: 2px 2px 5px #AAAAAA; -moz-box-shadow: 2px 2px 5px #AAAAAA; -khtml-box-shadow: 2px 2px 5px #AAAAAA; padding: 3px 4px; z-index: 401; position: absolute; left: 0; top: 0; width: auto; height: auto; display: none}
+.MathJax_SVG {display: inline; font-style: normal; font-weight: normal; line-height: normal; font-size: 100%; font-size-adjust: none; text-indent: 0; text-align: left; text-transform: none; letter-spacing: normal; word-spacing: normal; word-wrap: normal; white-space: nowrap; float: none; direction: ltr; max-width: none; max-height: none; min-width: 0; min-height: 0; border: 0; padding: 0; margin: 0}
+.MathJax_SVG * {transition: none; -webkit-transition: none; -moz-transition: none; -ms-transition: none; -o-transition: none}
+.MathJax_SVG > div {display: inline-block}
+.mjx-svg-href {fill: blue; stroke: blue}
+.MathJax_SVG_Processing {visibility: hidden; position: absolute; top: 0; left: 0; width: 0; height: 0; overflow: hidden; display: block!important}
+.MathJax_SVG_Processed {display: none!important}
+.MathJax_SVG_test {font-style: normal; font-weight: normal; font-size: 100%; font-size-adjust: none; text-indent: 0; text-transform: none; letter-spacing: normal; word-spacing: normal; overflow: hidden; height: 1px}
+.MathJax_SVG_test.mjx-test-display {display: table!important}
+.MathJax_SVG_test.mjx-test-inline {display: inline!important; margin-right: -1px}
+.MathJax_SVG_test.mjx-test-default {display: block!important; clear: both}
+.MathJax_SVG_ex_box {display: inline-block!important; position: absolute; overflow: hidden; min-height: 0; max-height: none; padding: 0; border: 0; margin: 0; width: 1px; height: 60ex}
+.mjx-test-inline .MathJax_SVG_left_box {display: inline-block; width: 0; float: left}
+.mjx-test-inline .MathJax_SVG_right_box {display: inline-block; width: 0; float: right}
+.mjx-test-display .MathJax_SVG_right_box {display: table-cell!important; width: 10000em!important; min-width: 0; max-width: none; padding: 0; border: 0; margin: 0}
+.MathJax_SVG .noError {vertical-align: ; font-size: 90%; text-align: left; color: black; padding: 1px 3px; border: 1px solid}
+</style><script src="chrome-extension://kmmcnncdadfmbjkoloakclhfllocaeap/assets/inject-stop-propagation.js"></script></head>
+
+<body onload="onLoad()" onresize="onResize()" oncontextmenu="return false;"><div style="visibility: hidden; overflow: hidden; position: absolute; top: 0px; height: 1px; width: auto; padding: 0px; border: 0px; margin: 0px; text-align: left; text-indent: 0px; text-transform: none; line-height: normal; letter-spacing: normal; word-spacing: normal;"><div id="MathJax_SVG_Hidden"><br></br></div><svg><defs id="MathJax_SVG_glyphs"><path stroke-width="1" id="MJMATHI-75" d="M21 287Q21 295 30 318T55 370T99 420T158 442Q204 442 227 417T250 358Q250 340 216 246T182 105Q182 62 196 45T238 27T291 44T328 78L339 95Q341 99 377 247Q407 367 413 387T427 416Q444 431 463 431Q480 431 488 421T496 402L420 84Q419 79 419 68Q419 43 426 35T447 26Q469 29 482 57T512 145Q514 153 532 153Q551 153 551 144Q550 139 549 130T540 98T523 55T498 17T462 -8Q454 -10 438 -10Q372 -10 347 46Q345 45 336 36T318 21T296 6T267 -6T233 -11Q189 -11 155 7Q103 38 103 113Q103 170 138 262T173 379Q173 380 173 381Q173 390 173 393T169 400T158 404H154Q131 404 112 385T82 344T65 302T57 280Q55 278 41 278H27Q21 284 21 287Z"></path></defs></svg></div><div id="MathJax_Message" style="display: none;"></div>
+
+    <div class="container">
+      <div class="header clearfix">
+        <nav>
+          <ul class="nav nav-pills pull-right">
+            <li role="presentation" class="active"><a href="https://immersivemath.com/ila/index.html#">Home</a></li>
+            <li role="presentation"><a href="https://immersivemath.com/ila/ch00_preface/preface.html">About</a></li>
+            <li role="presentation"><a href="https://immersivemath.com/ila/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <h3 class="text-muted"><span style="color:#0042df">immersive</span><span style="color:#ff1f3f">math</span></h3>
+      </div>
+
+      <div id="id_width" style="text-align: center;"></div>
+
+      <div class="jumbotron" style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 20px;">
+<!--        <p class="lead"><span style="color:#0042df">immersive</span><span style="color:#ff1f3f">math</span> presents our first book</p> -->
+        <h1><span style="color:#0042df">immersive</span><span style="color:#ff1f3f"> linear algebra</span></h1>
+        <p class="lead">by J. Ström, K. Åström, and T. Akenine-Möller<br>
+           <span style="font-size:60%">
+            <b>v1.1. ISBN: 978-91-637-9354-7</b>
+           </span>
+        </p>
+
+    <canvas id="shadows3D_canvas" width="603" height="380" style="background-color:#eeeeee;"></canvas>
+    <span style="display:none"><span class="MathJax_Preview" style="color: inherit;"></span><span class="MathJax_SVG" id="MathJax-Element-1-Frame" tabindex="0" style="font-size: 100%; display: inline-block; position: relative;" data-mathml="&lt;math xmlns=&quot;http://www.w3.org/1998/Math/MathML&quot;&gt;&lt;mi&gt;u&lt;/mi&gt;&lt;/math&gt;" role="presentation"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1.33ex" height="1.523ex" viewBox="0 -535.3 572.5 655.8" role="img" focusable="false" style="vertical-align: -0.28ex;" aria-hidden="true"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="matrix(1 0 0 -1 0 0)"><use href="#MJMATHI-75" x="0" y="0"></use></g></svg><span class="MJX_Assistive_MathML" role="presentation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>u</mi></math></span></span><script type="math/tex" id="MathJax-Element-1">u</script></span>
+        <p class="lead">The world's first linear algebra book with fully interactive figures.</p>
+        <p><a class="btn btn-lg btn-success" style="color:white" href="https://immersivemath.com/ila/learnmore.html" role="button">Learn More</a></p>
+
+        <span><b> Check us out on <a href="https://twitter.com/immersivemath">Twitter</a> and <a href="https://www.facebook.com/immersivemath">Facebook</a> </b></span>
+<!--
+        <a href="https://twitter.com/immersivemath" class="twitter-follow-button" data-show-count="false">Follow @immersivemath</a> <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script>
+-->
+      </div>
+
+       <div style="text-align: center;"> <a href="https://immersivemath.com/ila/tableofcontents.html">Table of Contents</a></div>  <!-- would be nice with less vertical space around -->
+      <div class="row marketing" style="padding-top: 0px; margin-top: 0px;">
+        <div class="col-lg-6">
+          <h4><a href="https://immersivemath.com/ila/ch00_preface/preface.html">Preface</a></h4>
+          <p>A few words about this book. </p>
+
+          <h4><a href="https://immersivemath.com/ila/ch01_introduction/ch01.html">Chapter 1: Introduction</a></h4>
+
+          <p>How to navigate, notation, and a recap of some math that we think you already know. </p>
+
+          <h4><a href="https://immersivemath.com/ila/ch02_vectors/ch02.html">Chapter 2: Vectors</a></h4>
+          <p>The concept of a vector is introduced, and we learn how to add and subtract vectors, and more. </p>
+
+          <h4><a href="https://immersivemath.com/ila/ch03_dotproduct/ch03.html">Chapter 3: The Dot Product</a></h4>
+          <p>A powerful tool that takes two vectors and produces a scalar.</p>
+
+          <h4><a href="https://immersivemath.com/ila/ch04_vectorproduct/ch04.html">Chapter 4: The Vector Product</a></h4>
+          <p>In three-dimensional spaces you can produce a vector from two other vectors using this tool.</p>
+
+          <h4><a href="https://immersivemath.com/ila/ch05_gausselim/ch05.html">Chapter 5: Gaussian Elimination</a></h4>
+          <p>A way to solve systems of linear equations.</p>
+        </div>
+
+        <div class="col-lg-6">
+          <h4><a href="https://immersivemath.com/ila/ch06_matrices/ch06.html">Chapter 6: The Matrix</a></h4>
+          <p>Enter the matrix.</p>
+
+          <h4><a href="https://immersivemath.com/ila/ch07_determinants/ch07.html">Chapter 7: Determinants</a></h4>
+          <p>A fundamental property of square matrices.</p>
+
+          <h4><a href="https://immersivemath.com/ila/ch08_rank/ch08.html">Chapter 8: Rank</a></h4>
+          <p>Discover the behaviour of matrices.</p>
+
+          <h4><a href="https://immersivemath.com/ila/ch09_linear_mappings/ch09.html">Chapter 9: Linear Mappings</a></h4>
+          <p>Learn to harness the power of linearity...</p>
+
+          <h4><a href="https://immersivemath.com/ila/ch10_eigen/ch10.html"> Chapter 10: Eigenvalues and Eigenvectors</a></h4>
+          <p>This chapter has a value in itself.</p>
+        </div>
+
+      </div>
+
+
+      <footer class="footer">
+        <p>© immersivemath 2015-2020</p>
+      </footer>
+
+    </div> <!-- /container -->
+
+
+
+    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+    <!-- Jacob: I dont know how to activate this code, perhaps it only
+                works with the more advanced compiled version of bootstrap.
+                It doesn't seem to hurt that this doesnt load though.
+                It probably breaks down on ie10 on Windows 8.
+    <script src="../../assets/js/ie10-viewport-bug-workaround.js"></script>
+    -->
+  
+
+<qk-ai-extension><template shadowrootmode="open"><style>:host{ all: initial; display: block; }:host {
+  --quark-style-black-color: #000;
+  --quark-style-font-white-color: #fff;
+  --quark-style-gray-color: #060A26;
+  --quark-style-gray-10-color: rgba(6,10,38,0.06);
+  --quark-style-gray-20-color: rgba(6,10,38,0.12);
+  --quark-style-gray-30-color: rgba(6,10,38,0.24);
+  --quark-style-gray-40-color: rgba(6,10,38,0.4);
+  --quark-style-gray-50-color: rgba(6,10,38,0.5);
+  --quark-style-gray-60-color: rgba(6,10,38,0.6);
+  --quark-style-gray-70-color: rgba(6,10,38,0.7);
+  --quark-style-gray-80-color: rgba(6,10,38,0.8);
+  --quark-style-gray-90-color: rgba(6,10,38,0.9);
+  --quark-style-gray-10-opaque-color: #F0F1F2;
+  --quark-style-gray-20-opaque-color: #E1E2E5;
+  --quark-style-gray-30-opaque-color: #C3C4CB;
+  --quark-style-gray-40-opaque-color: #9C9DA9;
+  --quark-style-gray-50-opaque-color: #828492;
+  --quark-style-gray-60-opaque-color: #696C7D;
+  --quark-style-gray-70-opaque-color: #505367;
+  --quark-style-gray-80-opaque-color: #383B51;
+  --quark-style-gray-90-opaque-color: #1F223C;
+  --quark-style-ash-color: #F7F8FA;
+  --quark-style-ash-10-color: rgba(247,248,250,0.1);
+  --quark-style-ash-20-color: rgba(247,248,250,0.2);
+  --quark-style-ash-30-color: rgba(247,248,250,0.3);
+  --quark-style-ash-40-color: rgba(247,248,250,0.4);
+  --quark-style-ash-50-color: rgba(247,248,250,0.5);
+  --quark-style-ash-60-color: rgba(247,248,250,0.6);
+  --quark-style-ash-70-color: rgba(247,248,250,0.7);
+  --quark-style-ash-80-color: rgba(247,248,250,0.8);
+  --quark-style-ash-90-color: rgba(247,248,250,0.9);
+  --quark-style-ash-blue-color: #F3FBFF;
+  --quark-style-ash-blue-50-color: rgba(230,247,255,0.5);
+  --quark-style-ash-orange-color: #FFF9F8;
+  --quark-style-ash-orange-50-color: rgba(255,243,240,0.5);
+  --quark-style-ash-purple-color: #F9F7FF;
+  --quark-style-ash-purple-50-color: rgba(242,240,255,0.5);
+  --quark-style-ash-theme-color: #F7F9FF;
+  --quark-style-ash-theme-50-color: rgba(240,242,255,0.5);
+  --quark-style-white-color: #fff;
+  --quark-style-white-10-color: rgba(255,255,255,0.1);
+  --quark-style-white-20-color: rgba(255,255,255,0.2);
+  --quark-style-white-30-color: rgba(255,255,255,0.3);
+  --quark-style-white-40-color: rgba(255,255,255,0.4);
+  --quark-style-white-50-color: rgba(255,255,255,0.5);
+  --quark-style-white-60-color: rgba(255,255,255,0.6);
+  --quark-style-white-70-color: rgba(255,255,255,0.7);
+  --quark-style-white-80-color: rgba(255,255,255,0.8);
+  --quark-style-white-90-color: rgba(255,255,255,0.9);
+  --quark-style-white-button-color: #fff;
+  --quark-style-blue-color: #119BFF;
+  --quark-style-blue-10-color: rgba(17,155,255,0.07);
+  --quark-style-blue-20-color: rgba(17,155,255,0.18);
+  --quark-style-blue-50-color: rgba(17,155,255,0.5);
+  --quark-style-orange-color: #FF6B3F;
+  --quark-style-orange-10-color: rgba(255,107,63,0.07);
+  --quark-style-orange-20-color: rgba(255,147,115,0.2);
+  --quark-style-orange-50-color: rgba(255,107,63,0.5);
+  --quark-style-purple-color: #432CDB;
+  --quark-style-purple-10-color: rgba(67,44,219,0.07);
+  --quark-style-purple-20-color: rgba(67,44,219,0.18);
+  --quark-style-purple-50-color: rgba(67,44,219,0.5);
+  --quark-style-red-color: #FF4040;
+  --quark-style-theme-color: #0D53FF;
+  --quark-style-theme-10-color: rgba(13,83,255,0.07);
+  --quark-style-theme-20-color: rgba(13,83,255,0.18);
+  --quark-style-theme-50-color: rgba(13,83,255,0.5);
+  --quark-style-cyan-color: #29BECC;
+  --quark-style-cyan-10-color: rgba(41,190,204,0.1);
+  --quark-style-cyan-20-color: rgba(41,190,204,0.2);
+  --quark-style-cyan-50-color: rgba(41,190,204,0.5);
+  --quark-style-sea-blue-color: #4D80FF;
+  --quark-style-sea-blue-10-color: rgba(77,128,255,0.1);
+  --quark-style-sea-blue-20-color: rgba(77,128,255,0.2);
+  --quark-style-sea-blue-50-color: rgba(77,128,255,0.5);
+  --quark-style-dark-black-color: #fff;
+  --quark-style-dark-font-white-color: #000;
+  --quark-style-dark-gray-color: #FAFBFF;
+  --quark-style-dark-gray-10-color: rgba(250,251,255,0.12);
+  --quark-style-dark-gray-20-color: rgba(250,251,255,0.2);
+  --quark-style-dark-gray-30-color: rgba(250,251,255,0.3);
+  --quark-style-dark-gray-40-color: rgba(250,251,255,0.4);
+  --quark-style-dark-gray-50-color: rgba(250,251,255,0.5);
+  --quark-style-dark-gray-60-color: rgba(250,251,255,0.6);
+  --quark-style-dark-gray-70-color: rgba(250,251,255,0.7);
+  --quark-style-dark-gray-80-color: rgba(250,251,255,0.8);
+  --quark-style-dark-gray-90-color: rgba(250,251,255,0.9);
+  --quark-style-dark-gray-10-opaque-color: #19191A;
+  --quark-style-dark-gray-20-opaque-color: #323233;
+  --quark-style-dark-gray-30-opaque-color: #4B4B4C;
+  --quark-style-dark-gray-40-opaque-color: #646466;
+  --quark-style-dark-gray-50-opaque-color: #7D7E80;
+  --quark-style-dark-gray-60-opaque-color: #969699;
+  --quark-style-dark-gray-70-opaque-color: #AFAFB2;
+  --quark-style-dark-gray-80-opaque-color: #C8C9CC;
+  --quark-style-dark-gray-90-opaque-color: #E1E2E6;
+  --quark-style-dark-ash-color: #2B2D33;
+  --quark-style-dark-ash-10-color: rgba(43,45,51,0.1);
+  --quark-style-dark-ash-20-color: rgba(43,45,51,0.2);
+  --quark-style-dark-ash-30-color: rgba(43,45,51,0.3);
+  --quark-style-dark-ash-40-color: rgba(43,45,51,0.4);
+  --quark-style-dark-ash-50-color: rgba(43,45,51,0.5);
+  --quark-style-dark-ash-60-color: rgba(43,45,51,0.6);
+  --quark-style-dark-ash-70-color: rgba(43,45,51,0.7);
+  --quark-style-dark-ash-80-color: rgba(43,45,51,0.8);
+  --quark-style-dark-ash-90-color: rgba(43,45,51,0.9);
+  --quark-style-dark-ash-blue-color: #293033;
+  --quark-style-dark-ash-blue-50-color: rgba(71,92,102,0.5);
+  --quark-style-dark-ash-orange-color: #332F2E;
+  --quark-style-dark-ash-orange-50-color: rgba(102,94,92,0.5);
+  --quark-style-dark-ash-purple-color: #2A2933;
+  --quark-style-dark-ash-purple-50-color: rgba(76,71,102,0.5);
+  --quark-style-dark-ash-theme-color: #262833;
+  --quark-style-dark-ash-theme-50-color: rgba(66,72,102,0.5);
+  --quark-style-dark-white-color: #363840;
+  --quark-style-dark-white-10-color: rgba(54,56,64,0.1);
+  --quark-style-dark-white-20-color: rgba(54,56,64,0.2);
+  --quark-style-dark-white-30-color: rgba(54,56,64,0.3);
+  --quark-style-dark-white-40-color: rgba(54,56,64,0.4);
+  --quark-style-dark-white-50-color: rgba(54,56,64,0.5);
+  --quark-style-dark-white-60-color: rgba(54,56,64,0.6);
+  --quark-style-dark-white-70-color: rgba(54,56,64,0.7);
+  --quark-style-dark-white-80-color: rgba(54,56,64,0.8);
+  --quark-style-dark-white-90-color: rgba(54,56,64,0.9);
+  --quark-style-dark-white-button-color: #585961;
+  --quark-style-dark-blue-color: #66BFFF;
+  --quark-style-dark-blue-10-color: rgba(102,191,255,0.15);
+  --quark-style-dark-blue-20-color: rgba(102,191,255,0.24);
+  --quark-style-dark-blue-50-color: rgba(102,191,255,0.5);
+  --quark-style-dark-orange-color: #FF764D;
+  --quark-style-dark-orange-10-color: rgba(255,118,77,0.12);
+  --quark-style-dark-orange-20-color: rgba(255,118,77,0.22);
+  --quark-style-dark-orange-50-color: rgba(255,118,77,0.5);
+  --quark-style-dark-purple-color: #A699FF;
+  --quark-style-dark-purple-10-color: rgba(189,179,255,0.15);
+  --quark-style-dark-purple-20-color: rgba(189,179,255,0.24);
+  --quark-style-dark-purple-50-color: rgba(166,153,255,0.5);
+  --quark-style-dark-red-color: #FF4D4D;
+  --quark-style-dark-theme-color: #6691FF;
+  --quark-style-dark-theme-10-color: rgba(102,145,255,0.15);
+  --quark-style-dark-theme-20-color: rgba(102,145,255,0.24);
+  --quark-style-dark-theme-50-color: rgba(102,145,255,0.5);
+  --quark-style-dark-cyan-color: #91EAF2;
+  --quark-style-dark-cyan-10-color: rgba(145,234,242,0.1);
+  --quark-style-dark-cyan-20-color: rgba(145,234,242,0.2);
+  --quark-style-dark-cyan-50-color: rgba(145,234,242,0.5);
+  --quark-style-dark-sea-blue-color: #739BFF;
+  --quark-style-dark-sea-blue-10-color: rgba(115,155,255,0.1);
+  --quark-style-dark-sea-blue-20-color: rgba(115,155,255,0.2);
+  --quark-style-dark-sea-blue-50-color: rgba(115,155,255,0.5);
+  --quark-style-black-fixed-color: #000;
+  --quark-style-gray-10-fixed-color: rgba(6,10,38,0.06);
+  --quark-style-gray-20-fixed-color: rgba(6,10,38,0.12);
+  --quark-style-gray-30-fixed-color: rgba(6,10,38,0.24);
+  --quark-style-gray-40-fixed-color: rgba(6,10,38,0.4);
+  --quark-style-gray-50-fixed-color: rgba(6,10,38,0.5);
+  --quark-style-gray-60-fixed-color: rgba(6,10,38,0.6);
+  --quark-style-gray-70-fixed-color: rgba(6,10,38,0.7);
+  --quark-style-gray-80-fixed-color: rgba(6,10,38,0.8);
+  --quark-style-gray-90-fixed-color: rgba(6,10,38,0.9);
+  --quark-style-gray-fixed-color: #060A26;
+  --quark-style-transparent-fixed-color: rgba(255,255,255,0);
+  --quark-style-white-fixed-color: #fff;;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --quark-style-black-color: var(--quark-style-dark-black-color);
+    --quark-style-font-white-color: var(--quark-style-dark-font-white-color);
+    --quark-style-gray-color: var(--quark-style-dark-gray-color);
+    --quark-style-gray-10-color: var(--quark-style-dark-gray-10-color);
+    --quark-style-gray-20-color: var(--quark-style-dark-gray-20-color);
+    --quark-style-gray-30-color: var(--quark-style-dark-gray-30-color);
+    --quark-style-gray-40-color: var(--quark-style-dark-gray-40-color);
+    --quark-style-gray-50-color: var(--quark-style-dark-gray-50-color);
+    --quark-style-gray-60-color: var(--quark-style-dark-gray-60-color);
+    --quark-style-gray-70-color: var(--quark-style-dark-gray-70-color);
+    --quark-style-gray-80-color: var(--quark-style-dark-gray-80-color);
+    --quark-style-gray-90-color: var(--quark-style-dark-gray-90-color);
+    --quark-style-gray-10-opaque-color: var(--quark-style-dark-gray-10-opaque-color);
+    --quark-style-gray-20-opaque-color: var(--quark-style-dark-gray-20-opaque-color);
+    --quark-style-gray-30-opaque-color: var(--quark-style-dark-gray-30-opaque-color);
+    --quark-style-gray-40-opaque-color: var(--quark-style-dark-gray-40-opaque-color);
+    --quark-style-gray-50-opaque-color: var(--quark-style-dark-gray-50-opaque-color);
+    --quark-style-gray-60-opaque-color: var(--quark-style-dark-gray-60-opaque-color);
+    --quark-style-gray-70-opaque-color: var(--quark-style-dark-gray-70-opaque-color);
+    --quark-style-gray-80-opaque-color: var(--quark-style-dark-gray-80-opaque-color);
+    --quark-style-gray-90-opaque-color: var(--quark-style-dark-gray-90-opaque-color);
+    --quark-style-ash-color: var(--quark-style-dark-ash-color);
+    --quark-style-ash-10-color: var(--quark-style-dark-ash-10-color);
+    --quark-style-ash-20-color: var(--quark-style-dark-ash-20-color);
+    --quark-style-ash-30-color: var(--quark-style-dark-ash-30-color);
+    --quark-style-ash-40-color: var(--quark-style-dark-ash-40-color);
+    --quark-style-ash-50-color: var(--quark-style-dark-ash-50-color);
+    --quark-style-ash-60-color: var(--quark-style-dark-ash-60-color);
+    --quark-style-ash-70-color: var(--quark-style-dark-ash-70-color);
+    --quark-style-ash-80-color: var(--quark-style-dark-ash-80-color);
+    --quark-style-ash-90-color: var(--quark-style-dark-ash-90-color);
+    --quark-style-ash-blue-color: var(--quark-style-dark-ash-blue-color);
+    --quark-style-ash-blue-50-color: var(--quark-style-dark-ash-blue-50-color);
+    --quark-style-ash-orange-color: var(--quark-style-dark-ash-orange-color);
+    --quark-style-ash-orange-50-color: var(--quark-style-dark-ash-orange-50-color);
+    --quark-style-ash-purple-color: var(--quark-style-dark-ash-purple-color);
+    --quark-style-ash-purple-50-color: var(--quark-style-dark-ash-purple-50-color);
+    --quark-style-ash-theme-color: var(--quark-style-dark-ash-theme-color);
+    --quark-style-ash-theme-50-color: var(--quark-style-dark-ash-theme-50-color);
+    --quark-style-white-color: var(--quark-style-dark-white-color);
+    --quark-style-white-10-color: var(--quark-style-dark-white-10-color);
+    --quark-style-white-20-color: var(--quark-style-dark-white-20-color);
+    --quark-style-white-30-color: var(--quark-style-dark-white-30-color);
+    --quark-style-white-40-color: var(--quark-style-dark-white-40-color);
+    --quark-style-white-50-color: var(--quark-style-dark-white-50-color);
+    --quark-style-white-60-color: var(--quark-style-dark-white-60-color);
+    --quark-style-white-70-color: var(--quark-style-dark-white-70-color);
+    --quark-style-white-80-color: var(--quark-style-dark-white-80-color);
+    --quark-style-white-90-color: var(--quark-style-dark-white-90-color);
+    --quark-style-white-button-color: var(--quark-style-dark-white-button-color);
+    --quark-style-blue-color: var(--quark-style-dark-blue-color);
+    --quark-style-blue-10-color: var(--quark-style-dark-blue-10-color);
+    --quark-style-blue-20-color: var(--quark-style-dark-blue-20-color);
+    --quark-style-blue-50-color: var(--quark-style-dark-blue-50-color);
+    --quark-style-orange-color: var(--quark-style-dark-orange-color);
+    --quark-style-orange-10-color: var(--quark-style-dark-orange-10-color);
+    --quark-style-orange-20-color: var(--quark-style-dark-orange-20-color);
+    --quark-style-orange-50-color: var(--quark-style-dark-orange-50-color);
+    --quark-style-purple-color: var(--quark-style-dark-purple-color);
+    --quark-style-purple-10-color: var(--quark-style-dark-purple-10-color);
+    --quark-style-purple-20-color: var(--quark-style-dark-purple-20-color);
+    --quark-style-purple-50-color: var(--quark-style-dark-purple-50-color);
+    --quark-style-red-color: var(--quark-style-dark-red-color);
+    --quark-style-theme-color: var(--quark-style-dark-theme-color);
+    --quark-style-theme-10-color: var(--quark-style-dark-theme-10-color);
+    --quark-style-theme-20-color: var(--quark-style-dark-theme-20-color);
+    --quark-style-theme-50-color: var(--quark-style-dark-theme-50-color);
+    --quark-style-cyan-color: var(--quark-style-dark-cyan-color);
+    --quark-style-cyan-10-color: var(--quark-style-dark-cyan-10-color);
+    --quark-style-cyan-20-color: var(--quark-style-dark-cyan-20-color);
+    --quark-style-cyan-50-color: var(--quark-style-dark-cyan-50-color);
+    --quark-style-sea-blue-color: var(--quark-style-dark-sea-blue-color);
+    --quark-style-sea-blue-10-color: var(--quark-style-dark-sea-blue-10-color);
+    --quark-style-sea-blue-20-color: var(--quark-style-dark-sea-blue-20-color);
+    --quark-style-sea-blue-50-color: var(--quark-style-dark-sea-blue-50-color);
+  }
+}
+
+:host[color-scheme-lock='light'] {
+  --quark-style-black-color: #000 !important;
+  --quark-style-font-white-color: #fff !important;
+  --quark-style-gray-color: #060A26 !important;
+  --quark-style-gray-10-color: rgba(6,10,38,0.06) !important;
+  --quark-style-gray-20-color: rgba(6,10,38,0.12) !important;
+  --quark-style-gray-30-color: rgba(6,10,38,0.24) !important;
+  --quark-style-gray-40-color: rgba(6,10,38,0.4) !important;
+  --quark-style-gray-50-color: rgba(6,10,38,0.5) !important;
+  --quark-style-gray-60-color: rgba(6,10,38,0.6) !important;
+  --quark-style-gray-70-color: rgba(6,10,38,0.7) !important;
+  --quark-style-gray-80-color: rgba(6,10,38,0.8) !important;
+  --quark-style-gray-90-color: rgba(6,10,38,0.9) !important;
+  --quark-style-gray-10-opaque-color: #F0F1F2 !important;
+  --quark-style-gray-20-opaque-color: #E1E2E5 !important;
+  --quark-style-gray-30-opaque-color: #C3C4CB !important;
+  --quark-style-gray-40-opaque-color: #9C9DA9 !important;
+  --quark-style-gray-50-opaque-color: #828492 !important;
+  --quark-style-gray-60-opaque-color: #696C7D !important;
+  --quark-style-gray-70-opaque-color: #505367 !important;
+  --quark-style-gray-80-opaque-color: #383B51 !important;
+  --quark-style-gray-90-opaque-color: #1F223C !important;
+  --quark-style-ash-color: #F7F8FA !important;
+  --quark-style-ash-10-color: rgba(247,248,250,0.1) !important;
+  --quark-style-ash-20-color: rgba(247,248,250,0.2) !important;
+  --quark-style-ash-30-color: rgba(247,248,250,0.3) !important;
+  --quark-style-ash-40-color: rgba(247,248,250,0.4) !important;
+  --quark-style-ash-50-color: rgba(247,248,250,0.5) !important;
+  --quark-style-ash-60-color: rgba(247,248,250,0.6) !important;
+  --quark-style-ash-70-color: rgba(247,248,250,0.7) !important;
+  --quark-style-ash-80-color: rgba(247,248,250,0.8) !important;
+  --quark-style-ash-90-color: rgba(247,248,250,0.9) !important;
+  --quark-style-ash-blue-color: #F3FBFF !important;
+  --quark-style-ash-blue-50-color: rgba(230,247,255,0.5) !important;
+  --quark-style-ash-orange-color: #FFF9F8 !important;
+  --quark-style-ash-orange-50-color: rgba(255,243,240,0.5) !important;
+  --quark-style-ash-purple-color: #F9F7FF !important;
+  --quark-style-ash-purple-50-color: rgba(242,240,255,0.5) !important;
+  --quark-style-ash-theme-color: #F7F9FF !important;
+  --quark-style-ash-theme-50-color: rgba(240,242,255,0.5) !important;
+  --quark-style-white-color: #fff !important;
+  --quark-style-white-10-color: rgba(255,255,255,0.1) !important;
+  --quark-style-white-20-color: rgba(255,255,255,0.2) !important;
+  --quark-style-white-30-color: rgba(255,255,255,0.3) !important;
+  --quark-style-white-40-color: rgba(255,255,255,0.4) !important;
+  --quark-style-white-50-color: rgba(255,255,255,0.5) !important;
+  --quark-style-white-60-color: rgba(255,255,255,0.6) !important;
+  --quark-style-white-70-color: rgba(255,255,255,0.7) !important;
+  --quark-style-white-80-color: rgba(255,255,255,0.8) !important;
+  --quark-style-white-90-color: rgba(255,255,255,0.9) !important;
+  --quark-style-white-button-color: #fff !important;
+  --quark-style-blue-color: #119BFF !important;
+  --quark-style-blue-10-color: rgba(17,155,255,0.07) !important;
+  --quark-style-blue-20-color: rgba(17,155,255,0.18) !important;
+  --quark-style-blue-50-color: rgba(17,155,255,0.5) !important;
+  --quark-style-orange-color: #FF6B3F !important;
+  --quark-style-orange-10-color: rgba(255,107,63,0.07) !important;
+  --quark-style-orange-20-color: rgba(255,147,115,0.2) !important;
+  --quark-style-orange-50-color: rgba(255,107,63,0.5) !important;
+  --quark-style-purple-color: #432CDB !important;
+  --quark-style-purple-10-color: rgba(67,44,219,0.07) !important;
+  --quark-style-purple-20-color: rgba(67,44,219,0.18) !important;
+  --quark-style-purple-50-color: rgba(67,44,219,0.5) !important;
+  --quark-style-red-color: #FF4040 !important;
+  --quark-style-theme-color: #0D53FF !important;
+  --quark-style-theme-10-color: rgba(13,83,255,0.07) !important;
+  --quark-style-theme-20-color: rgba(13,83,255,0.18) !important;
+  --quark-style-theme-50-color: rgba(13,83,255,0.5) !important;
+  --quark-style-cyan-color: #29BECC !important;
+  --quark-style-cyan-10-color: rgba(41,190,204,0.1) !important;
+  --quark-style-cyan-20-color: rgba(41,190,204,0.2) !important;
+  --quark-style-cyan-50-color: rgba(41,190,204,0.5) !important;
+  --quark-style-sea-blue-color: #4D80FF !important;
+  --quark-style-sea-blue-10-color: rgba(77,128,255,0.1) !important;
+  --quark-style-sea-blue-20-color: rgba(77,128,255,0.2) !important;
+  --quark-style-sea-blue-50-color: rgba(77,128,255,0.5) !important;
+  --quark-style-dark-black-color: #fff !important;
+  --quark-style-dark-font-white-color: #000 !important;
+  --quark-style-dark-gray-color: #FAFBFF !important;
+  --quark-style-dark-gray-10-color: rgba(250,251,255,0.12) !important;
+  --quark-style-dark-gray-20-color: rgba(250,251,255,0.2) !important;
+  --quark-style-dark-gray-30-color: rgba(250,251,255,0.3) !important;
+  --quark-style-dark-gray-40-color: rgba(250,251,255,0.4) !important;
+  --quark-style-dark-gray-50-color: rgba(250,251,255,0.5) !important;
+  --quark-style-dark-gray-60-color: rgba(250,251,255,0.6) !important;
+  --quark-style-dark-gray-70-color: rgba(250,251,255,0.7) !important;
+  --quark-style-dark-gray-80-color: rgba(250,251,255,0.8) !important;
+  --quark-style-dark-gray-90-color: rgba(250,251,255,0.9) !important;
+  --quark-style-dark-gray-10-opaque-color: #19191A !important;
+  --quark-style-dark-gray-20-opaque-color: #323233 !important;
+  --quark-style-dark-gray-30-opaque-color: #4B4B4C !important;
+  --quark-style-dark-gray-40-opaque-color: #646466 !important;
+  --quark-style-dark-gray-50-opaque-color: #7D7E80 !important;
+  --quark-style-dark-gray-60-opaque-color: #969699 !important;
+  --quark-style-dark-gray-70-opaque-color: #AFAFB2 !important;
+  --quark-style-dark-gray-80-opaque-color: #C8C9CC !important;
+  --quark-style-dark-gray-90-opaque-color: #E1E2E6 !important;
+  --quark-style-dark-ash-color: #2B2D33 !important;
+  --quark-style-dark-ash-10-color: rgba(43,45,51,0.1) !important;
+  --quark-style-dark-ash-20-color: rgba(43,45,51,0.2) !important;
+  --quark-style-dark-ash-30-color: rgba(43,45,51,0.3) !important;
+  --quark-style-dark-ash-40-color: rgba(43,45,51,0.4) !important;
+  --quark-style-dark-ash-50-color: rgba(43,45,51,0.5) !important;
+  --quark-style-dark-ash-60-color: rgba(43,45,51,0.6) !important;
+  --quark-style-dark-ash-70-color: rgba(43,45,51,0.7) !important;
+  --quark-style-dark-ash-80-color: rgba(43,45,51,0.8) !important;
+  --quark-style-dark-ash-90-color: rgba(43,45,51,0.9) !important;
+  --quark-style-dark-ash-blue-color: #293033 !important;
+  --quark-style-dark-ash-blue-50-color: rgba(71,92,102,0.5) !important;
+  --quark-style-dark-ash-orange-color: #332F2E !important;
+  --quark-style-dark-ash-orange-50-color: rgba(102,94,92,0.5) !important;
+  --quark-style-dark-ash-purple-color: #2A2933 !important;
+  --quark-style-dark-ash-purple-50-color: rgba(76,71,102,0.5) !important;
+  --quark-style-dark-ash-theme-color: #262833 !important;
+  --quark-style-dark-ash-theme-50-color: rgba(66,72,102,0.5) !important;
+  --quark-style-dark-white-color: #363840 !important;
+  --quark-style-dark-white-10-color: rgba(54,56,64,0.1) !important;
+  --quark-style-dark-white-20-color: rgba(54,56,64,0.2) !important;
+  --quark-style-dark-white-30-color: rgba(54,56,64,0.3) !important;
+  --quark-style-dark-white-40-color: rgba(54,56,64,0.4) !important;
+  --quark-style-dark-white-50-color: rgba(54,56,64,0.5) !important;
+  --quark-style-dark-white-60-color: rgba(54,56,64,0.6) !important;
+  --quark-style-dark-white-70-color: rgba(54,56,64,0.7) !important;
+  --quark-style-dark-white-80-color: rgba(54,56,64,0.8) !important;
+  --quark-style-dark-white-90-color: rgba(54,56,64,0.9) !important;
+  --quark-style-dark-white-button-color: #585961 !important;
+  --quark-style-dark-blue-color: #66BFFF !important;
+  --quark-style-dark-blue-10-color: rgba(102,191,255,0.15) !important;
+  --quark-style-dark-blue-20-color: rgba(102,191,255,0.24) !important;
+  --quark-style-dark-blue-50-color: rgba(102,191,255,0.5) !important;
+  --quark-style-dark-orange-color: #FF764D !important;
+  --quark-style-dark-orange-10-color: rgba(255,118,77,0.12) !important;
+  --quark-style-dark-orange-20-color: rgba(255,118,77,0.22) !important;
+  --quark-style-dark-orange-50-color: rgba(255,118,77,0.5) !important;
+  --quark-style-dark-purple-color: #A699FF !important;
+  --quark-style-dark-purple-10-color: rgba(189,179,255,0.15) !important;
+  --quark-style-dark-purple-20-color: rgba(189,179,255,0.24) !important;
+  --quark-style-dark-purple-50-color: rgba(166,153,255,0.5) !important;
+  --quark-style-dark-red-color: #FF4D4D !important;
+  --quark-style-dark-theme-color: #6691FF !important;
+  --quark-style-dark-theme-10-color: rgba(102,145,255,0.15) !important;
+  --quark-style-dark-theme-20-color: rgba(102,145,255,0.24) !important;
+  --quark-style-dark-theme-50-color: rgba(102,145,255,0.5) !important;
+  --quark-style-dark-cyan-color: #91EAF2 !important;
+  --quark-style-dark-cyan-10-color: rgba(145,234,242,0.1) !important;
+  --quark-style-dark-cyan-20-color: rgba(145,234,242,0.2) !important;
+  --quark-style-dark-cyan-50-color: rgba(145,234,242,0.5) !important;
+  --quark-style-dark-sea-blue-color: #739BFF !important;
+  --quark-style-dark-sea-blue-10-color: rgba(115,155,255,0.1) !important;
+  --quark-style-dark-sea-blue-20-color: rgba(115,155,255,0.2) !important;
+  --quark-style-dark-sea-blue-50-color: rgba(115,155,255,0.5) !important;
+  --quark-style-black-fixed-color: #000 !important;
+  --quark-style-gray-10-fixed-color: rgba(6,10,38,0.06) !important;
+  --quark-style-gray-20-fixed-color: rgba(6,10,38,0.12) !important;
+  --quark-style-gray-30-fixed-color: rgba(6,10,38,0.24) !important;
+  --quark-style-gray-40-fixed-color: rgba(6,10,38,0.4) !important;
+  --quark-style-gray-50-fixed-color: rgba(6,10,38,0.5) !important;
+  --quark-style-gray-60-fixed-color: rgba(6,10,38,0.6) !important;
+  --quark-style-gray-70-fixed-color: rgba(6,10,38,0.7) !important;
+  --quark-style-gray-80-fixed-color: rgba(6,10,38,0.8) !important;
+  --quark-style-gray-90-fixed-color: rgba(6,10,38,0.9) !important;
+  --quark-style-gray-fixed-color: #060A26 !important;
+  --quark-style-transparent-fixed-color: rgba(255,255,255,0) !important;
+  --quark-style-white-fixed-color: #fff;
+}
+
+:host[color-scheme-lock='dark'] {
+  --quark-style-black-color: var(--quark-style-dark-black-color) !important;
+  --quark-style-font-white-color: var(--quark-style-dark-font-white-color) !important;
+  --quark-style-gray-color: var(--quark-style-dark-gray-color) !important;
+  --quark-style-gray-10-color: var(--quark-style-dark-gray-10-color) !important;
+  --quark-style-gray-20-color: var(--quark-style-dark-gray-20-color) !important;
+  --quark-style-gray-30-color: var(--quark-style-dark-gray-30-color) !important;
+  --quark-style-gray-40-color: var(--quark-style-dark-gray-40-color) !important;
+  --quark-style-gray-50-color: var(--quark-style-dark-gray-50-color) !important;
+  --quark-style-gray-60-color: var(--quark-style-dark-gray-60-color) !important;
+  --quark-style-gray-70-color: var(--quark-style-dark-gray-70-color) !important;
+  --quark-style-gray-80-color: var(--quark-style-dark-gray-80-color) !important;
+  --quark-style-gray-90-color: var(--quark-style-dark-gray-90-color) !important;
+  --quark-style-gray-10-opaque-color: var(--quark-style-dark-gray-10-opaque-color) !important;
+  --quark-style-gray-20-opaque-color: var(--quark-style-dark-gray-20-opaque-color) !important;
+  --quark-style-gray-30-opaque-color: var(--quark-style-dark-gray-30-opaque-color) !important;
+  --quark-style-gray-40-opaque-color: var(--quark-style-dark-gray-40-opaque-color) !important;
+  --quark-style-gray-50-opaque-color: var(--quark-style-dark-gray-50-opaque-color) !important;
+  --quark-style-gray-60-opaque-color: var(--quark-style-dark-gray-60-opaque-color) !important;
+  --quark-style-gray-70-opaque-color: var(--quark-style-dark-gray-70-opaque-color) !important;
+  --quark-style-gray-80-opaque-color: var(--quark-style-dark-gray-80-opaque-color) !important;
+  --quark-style-gray-90-opaque-color: var(--quark-style-dark-gray-90-opaque-color) !important;
+  --quark-style-ash-color: var(--quark-style-dark-ash-color) !important;
+  --quark-style-ash-10-color: var(--quark-style-dark-ash-10-color) !important;
+  --quark-style-ash-20-color: var(--quark-style-dark-ash-20-color) !important;
+  --quark-style-ash-30-color: var(--quark-style-dark-ash-30-color) !important;
+  --quark-style-ash-40-color: var(--quark-style-dark-ash-40-color) !important;
+  --quark-style-ash-50-color: var(--quark-style-dark-ash-50-color) !important;
+  --quark-style-ash-60-color: var(--quark-style-dark-ash-60-color) !important;
+  --quark-style-ash-70-color: var(--quark-style-dark-ash-70-color) !important;
+  --quark-style-ash-80-color: var(--quark-style-dark-ash-80-color) !important;
+  --quark-style-ash-90-color: var(--quark-style-dark-ash-90-color) !important;
+  --quark-style-ash-blue-color: var(--quark-style-dark-ash-blue-color) !important;
+  --quark-style-ash-blue-50-color: var(--quark-style-dark-ash-blue-50-color) !important;
+  --quark-style-ash-orange-color: var(--quark-style-dark-ash-orange-color) !important;
+  --quark-style-ash-orange-50-color: var(--quark-style-dark-ash-orange-50-color) !important;
+  --quark-style-ash-purple-color: var(--quark-style-dark-ash-purple-color) !important;
+  --quark-style-ash-purple-50-color: var(--quark-style-dark-ash-purple-50-color) !important;
+  --quark-style-ash-theme-color: var(--quark-style-dark-ash-theme-color) !important;
+  --quark-style-ash-theme-50-color: var(--quark-style-dark-ash-theme-50-color) !important;
+  --quark-style-white-color: var(--quark-style-dark-white-color) !important;
+  --quark-style-white-10-color: var(--quark-style-dark-white-10-color) !important;
+  --quark-style-white-20-color: var(--quark-style-dark-white-20-color) !important;
+  --quark-style-white-30-color: var(--quark-style-dark-white-30-color) !important;
+  --quark-style-white-40-color: var(--quark-style-dark-white-40-color) !important;
+  --quark-style-white-50-color: var(--quark-style-dark-white-50-color) !important;
+  --quark-style-white-60-color: var(--quark-style-dark-white-60-color) !important;
+  --quark-style-white-70-color: var(--quark-style-dark-white-70-color) !important;
+  --quark-style-white-80-color: var(--quark-style-dark-white-80-color) !important;
+  --quark-style-white-90-color: var(--quark-style-dark-white-90-color) !important;
+  --quark-style-white-button-color: var(--quark-style-dark-white-button-color) !important;
+  --quark-style-blue-color: var(--quark-style-dark-blue-color) !important;
+  --quark-style-blue-10-color: var(--quark-style-dark-blue-10-color) !important;
+  --quark-style-blue-20-color: var(--quark-style-dark-blue-20-color) !important;
+  --quark-style-blue-50-color: var(--quark-style-dark-blue-50-color) !important;
+  --quark-style-orange-color: var(--quark-style-dark-orange-color) !important;
+  --quark-style-orange-10-color: var(--quark-style-dark-orange-10-color) !important;
+  --quark-style-orange-20-color: var(--quark-style-dark-orange-20-color) !important;
+  --quark-style-orange-50-color: var(--quark-style-dark-orange-50-color) !important;
+  --quark-style-purple-color: var(--quark-style-dark-purple-color) !important;
+  --quark-style-purple-10-color: var(--quark-style-dark-purple-10-color) !important;
+  --quark-style-purple-20-color: var(--quark-style-dark-purple-20-color) !important;
+  --quark-style-purple-50-color: var(--quark-style-dark-purple-50-color) !important;
+  --quark-style-red-color: var(--quark-style-dark-red-color) !important;
+  --quark-style-theme-color: var(--quark-style-dark-theme-color) !important;
+  --quark-style-theme-10-color: var(--quark-style-dark-theme-10-color) !important;
+  --quark-style-theme-20-color: var(--quark-style-dark-theme-20-color) !important;
+  --quark-style-theme-50-color: var(--quark-style-dark-theme-50-color) !important;
+  --quark-style-cyan-color: var(--quark-style-dark-cyan-color) !important;
+  --quark-style-cyan-10-color: var(--quark-style-dark-cyan-10-color) !important;
+  --quark-style-cyan-20-color: var(--quark-style-dark-cyan-20-color) !important;
+  --quark-style-cyan-50-color: var(--quark-style-dark-cyan-50-color) !important;
+  --quark-style-sea-blue-color: var(--quark-style-dark-sea-blue-color) !important;
+  --quark-style-sea-blue-10-color: var(--quark-style-dark-sea-blue-10-color) !important;
+  --quark-style-sea-blue-20-color: var(--quark-style-dark-sea-blue-20-color) !important;
+  --quark-style-sea-blue-50-color: var(--quark-style-dark-sea-blue-50-color);
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+.e3zH6k66lhwQmue02OIo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  user-select: none;
+  touch-action: none;
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+.XSolLBOPzLIewWIcymdz {
+  opacity: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--quark-style-white-color, #fff);
+  border: 1px solid var(--quark-style-gray-10-color, rgba(6, 10, 38, 0.06));
+  border-radius: 50%;
+  box-shadow: 0 2px 8px -4px var(--quark-style-gray-30-fixed-color, rgba(6, 10, 38, 0.24));
+}
+.biVUpvN93EmkOJwL3_S9 {
+  width: 100%;
+  height: 100%;
+  background-image: url(data:image/png;base64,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);
+  background-repeat: no-repeat;
+  background-size: 24px;
+  background-position: center;
+  cursor: pointer;
+}
+.yp3mGzKWHiMEs5Yf5adM {
+  background-image: url(data:image/png;base64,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);
+  background-repeat: no-repeat;
+  background-size: 22px;
+  background-position: center;
+}
+.aYBJEvmlh_g6IdOKGoYZ {
+  opacity: 0;
+  position: absolute;
+  bottom: -2px;
+  left: -1px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--quark-style-white-color, #fff);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px -2px var(--quark-style-gray-20-fixed-color, rgba(6, 10, 38, 0.12));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  transition: opacity 140ms ease-in-out;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.Cj6lE78WHXKONOtnaYRt {
+  opacity: 1;
+}
+.dTHVKTmUzVyuqBT2cvYV {
+  position: absolute;
+  bottom: -8px;
+  left: -2px;
+  width: 40px;
+  height: 16px;
+  background-image: linear-gradient(90deg, #4079ff 0%, #618eff 100%);
+  border: 1px solid var(--quark-style-white-20-color, rgba(255, 255, 255, 0.2));
+  border-radius: 16px;
+  font-family: MicrosoftYaHeiSemibold;
+  font-size: 10px;
+  color: var(--quark-style-white-fixed-color, #fff);
+  letter-spacing: 0;
+  line-height: 16px;
+  text-align: center;
+}
+.uk0EI1YoIhQV5lLx72Gd {
+  background: var(--quark-style-theme-color, #0D53FF);
+  border-radius: 20px;
+  height: 28px;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: MicrosoftYaHeiSemibold;
+  font-size: 20px;
+  color: var(--quark-style-white-fixed-color, #fff);
+  letter-spacing: 0;
+  font-weight: 600;
+  padding: 0 8px;
+  line-height: 28px;
+  position: absolute;
+  top: -3px;
+  left: 25px;
+  opacity: 1;
+  transition: opacity 40ms ease-in-out;
+  transform: scale(0.5, 0.5);
+  transform-origin: top left;
+}
+.AHVbJB6gFu6rOlkqoEm3 {
+  opacity: 0;
+}
+.tBJRAeZtTiYIkudq6Gdw {
+  width: 36px;
+  background-color: var(--quark-style-ash-90-color, rgba(247, 248, 250, 0.9));
+  border: 1px solid var(--quark-style-gray-20-color, rgba(6, 10, 38, 0.12));
+  box-shadow: 0 32px 64px -12px var(--quark-style-gray-30-fixed-color, rgba(6, 10, 38, 0.24));
+  border-radius: 18px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: opacity 200ms ease-in-out, top 200ms ease-out, bottom 200ms ease-out;
+  padding: 7px 0;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 0;
+  box-sizing: border-box;
+}
+.tBJRAeZtTiYIkudq6Gdw .uk0EI1YoIhQV5lLx72Gd {
+  opacity: 0;
+}
+.D2QXqgNdAuORvciE6wL5 {
+  bottom: initial;
+  top: 46px;
+  opacity: 1;
+  pointer-events: auto;
+}
+.D2QXqgNdAuORvciE6wL5 .uk0EI1YoIhQV5lLx72Gd {
+  opacity: 1;
+}
+.JmIjWvvFODdT23_Q6zUO {
+  bottom: 0;
+  top: initial;
+  flex-direction: column-reverse;
+}
+.jgVnGFgtgcSOSgr8xCaS {
+  bottom: 46px;
+  top: initial;
+  opacity: 1;
+  pointer-events: auto;
+}
+.Oef5CvgqF1l6ng6Iz15g {
+  width: 28px;
+  height: 28px;
+  background-repeat: no-repeat;
+  background-size: 16px;
+  background-position: center;
+  border-radius: 14px;
+  position: relative;
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.Oef5CvgqF1l6ng6Iz15g:hover {
+  background-color: var(--quark-style-gray-10-color, rgba(6, 10, 38, 0.06));
+}
+.yTmAAv9tgUCqpHw0lM49 {
+  color: var(--quark-style-gray-color, #060A26);
+}
+.yTmAAv9tgUCqpHw0lM49 .uk0EI1YoIhQV5lLx72Gd {
+  left: 20px;
+}
+.oGfMh4LUKxLu3e33KPMT {
+  color: var(--quark-style-gray-30-color, rgba(6, 10, 38, 0.24));
+  cursor: default;
+}
+.oGfMh4LUKxLu3e33KPMT:hover {
+  background-color: transparent;
+}
+.uoPeDWIL7Bew0BnSG_kJ {
+  color: var(--quark-style-gray-color, #060A26);
+}
+.VTHEjIMmr55z8XgFlISu {
+  background: var(--quark-style-white-color, #fff);
+  border: 1px solid var(--quark-style-gray-20-color, rgba(6, 10, 38, 0.12));
+  box-shadow: 0 8px 32px -6px var(--quark-style-gray-20-fixed-color, rgba(6, 10, 38, 0.12));
+  border-radius: 4px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  left: calc(100% + 9px);
+  font-family: MicrosoftYaHei;
+  font-size: 12px;
+  color: var(--quark-style-gray-color, #060A26);
+  letter-spacing: 0;
+  font-weight: 400;
+  line-height: 24px;
+  padding: 0 6px;
+  display: none;
+}
+.z41efHc6PAuGM9kK7ikX {
+  left: initial;
+  right: calc(100% + 9px);
+}
+.Oef5CvgqF1l6ng6Iz15g:hover .VTHEjIMmr55z8XgFlISu {
+  display: block;
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+.do4DWVTDGANA86tut2Z6 path {
+  fill: var(--icon-path-fill);
+}
+.OwbGqGXfBn_6Xfv3aYdM path {
+  transition: 0.2s all;
+}
+.OwbGqGXfBn_6Xfv3aYdM:hover path {
+  fill: var(--icon-hover-fill);
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+.b26sQwhv2rKauvA1j_dY {
+  z-index: 2147483647 !important;
+  user-select: none;
+}
+.h1sZVJQlYDmrFR79Mb9K {
+  max-width: 362px;
+  width: auto;
+  height: 36px;
+  background-color: var(--quark-style-white-color, #fff);
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border: 1px solid var(--quark-style-gray-20-color, rgba(6, 10, 38, 0.12));
+  box-shadow: 0 12px 32px -6px var(--quark-style-gray-30-fixed-color, rgba(6, 10, 38, 0.24));
+  border-radius: 10px;
+}
+.h1sZVJQlYDmrFR79Mb9K .jzjAc8mr67PK74GLt2Ma {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 6px;
+}
+.h1sZVJQlYDmrFR79Mb9K .ncKwupflF1nZUghMBvFA {
+  width: 16px;
+  height: 16px;
+}
+.h1sZVJQlYDmrFR79Mb9K .ML4JXwUkb14Af1EIMaBt {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  height: 28px;
+  padding: 0 6px;
+  margin-right: 2px;
+  border-radius: 6px;
+  column-gap: 3px;
+}
+.h1sZVJQlYDmrFR79Mb9K .ML4JXwUkb14Af1EIMaBt:hover:not(.h1sZVJQlYDmrFR79Mb9K .b_SJTxOI1uROFhI6zrhM) {
+  background: var(--quark-style-gray-10-color, rgba(6, 10, 38, 0.06));
+}
+.h1sZVJQlYDmrFR79Mb9K .b_SJTxOI1uROFhI6zrhM {
+  cursor: default;
+}
+.h1sZVJQlYDmrFR79Mb9K .b_SJTxOI1uROFhI6zrhM .qwkG4j8rmBiMHjRUhJeS {
+  color: var(--quark-style-gray-40-color, rgba(6, 10, 38, 0.4)) !important;
+}
+.h1sZVJQlYDmrFR79Mb9K .ML4JXwUkb14Af1EIMaBt .qwkG4j8rmBiMHjRUhJeS {
+  font-size: 12px;
+  color: var(--quark-style-gray-color, #060A26);
+  line-height: 16px;
+  white-space: nowrap;
+  position: relative;
+  top: 1px;
+}
+.h1sZVJQlYDmrFR79Mb9K .ML4JXwUkb14Af1EIMaBt .zdQFd3xGhN8sMBadYFSp {
+  width: 16px;
+  height: 16px;
+}
+.h1sZVJQlYDmrFR79Mb9K .QVFWPdSNwzvD9tnvMvyU {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+.h1sZVJQlYDmrFR79Mb9K .zo_m3IguV07g4acTiPFv {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.h1sZVJQlYDmrFR79Mb9K .zo_m3IguV07g4acTiPFv:hover {
+  background: var(--quark-style-gray-10-color, rgba(6, 10, 38, 0.06));
+}
+.h1sZVJQlYDmrFR79Mb9K .VYOyfN_tF7bY8llcZJ23 {
+  width: 16px;
+  height: 16px;
+}
+.h1sZVJQlYDmrFR79Mb9K .mJILneJLwW8jDL9cHv2V {
+  box-sizing: border-box;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 110px;
+  max-height: 136px;
+  height: auto;
+  top: 36px;
+  right: -4px;
+  padding: 4px 0;
+  background-color: var(--quark-style-white-color, #fff);
+  border: 1px solid var(--quark-style-gray-20-color, rgba(6, 10, 38, 0.12));
+  box-shadow: 0 4px 16px -6px var(--quark-style-gray-20-fixed-color, rgba(6, 10, 38, 0.12));
+  border-radius: 8px;
+  row-gap: 4px;
+}
+.h1sZVJQlYDmrFR79Mb9K .C_aY13XJ2Ss_21TC3jyC {
+  top: -144px;
+}
+.h1sZVJQlYDmrFR79Mb9K .ZhhcparFhGCiAK9mMLQF {
+  width: 102px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  column-gap: 8px;
+  border-radius: 6px;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+.h1sZVJQlYDmrFR79Mb9K .ZhhcparFhGCiAK9mMLQF:hover:not(.h1sZVJQlYDmrFR79Mb9K .Olg4PLyIQHmuea332UDY) {
+  background: var(--quark-style-gray-10-color, rgba(6, 10, 38, 0.06));
+}
+.h1sZVJQlYDmrFR79Mb9K .Olg4PLyIQHmuea332UDY {
+  cursor: default;
+}
+.h1sZVJQlYDmrFR79Mb9K .Olg4PLyIQHmuea332UDY .fnI5olbnA6Q3NiDklSm7 {
+  color: var(--quark-style-gray-40-color, rgba(6, 10, 38, 0.4)) !important;
+}
+.h1sZVJQlYDmrFR79Mb9K .U8MU_Ksdc0yoieRsZ7gI {
+  width: 16px;
+  height: 16px;
+}
+.h1sZVJQlYDmrFR79Mb9K .fnI5olbnA6Q3NiDklSm7 {
+  font-size: 12px;
+  color: var(--quark-style-gray-color, #060A26);
+}
+.h1sZVJQlYDmrFR79Mb9K .ekip__pHnbH4PhotX4Pk {
+  width: 100%;
+  height: 1px;
+  background: var(--quark-style-gray-10-color, rgba(6, 10, 38, 0.06));
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+.wWdv12BtYwZDhJc5qsT_ {
+  width: 100%;
+  height: 100%;
+  z-index: 2147483647;
+  border: none;
+  border-radius: 14px;
+  user-select: none;
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+.xKGubsWYdZJpyzA5ddhy {
+  background: var(--quark-style-white-color, #fff);
+  border: 1px solid var(--quark-style-gray-20-color, rgba(6, 10, 38, 0.12));
+  box-shadow: 0 12px 32px -6px var(--quark-style-gray-30-fixed-color, rgba(6, 10, 38, 0.24));
+  border-radius: 14px;
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+.XiVSaT09RdweN4RLxpTD {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483648;
+  width: 100vw;
+  height: 100vh;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 120ms;
+}
+.sj_xlKA9qBXkoe5vEYPs {
+  margin-bottom: 20vh;
+  padding: 24px;
+  border-radius: 4px;
+  width: 500px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--quark-style-white-color, #fff);
+  border-radius: 15px;
+  border: 1px solid var(--quark-style-gray-20-color, rgba(6, 10, 38, 0.12));
+  box-shadow: 0 12px 32px -6px var(--quark-style-gray-30-fixed-color, rgba(6, 10, 38, 0.24));
+}
+.sj_xlKA9qBXkoe5vEYPs .q9KZ51QPqGrNKFQQd_p0 {
+  font-size: 20px;
+  color: var(--quark-style-gray-color, #060A26);
+  line-height: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.sj_xlKA9qBXkoe5vEYPs .jcVybfU3WmP9FuZAmPVY {
+  font-size: 14px;
+  color: var(--quark-style-gray-60-color, rgba(6, 10, 38, 0.6));
+  text-align: justify;
+  line-height: 24px;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+.gIOr8TrinpeJpZcvR2GU {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.gIOr8TrinpeJpZcvR2GU .R0NqKpCPvxqpqr2EWZow {
+  color: var(--quark-style-gray-color, #060A26);
+  background: var(--quark-style-white-color, #fff);
+  border: 1px solid var(--quark-style-gray-20-color, rgba(6, 10, 38, 0.12));
+}
+.gIOr8TrinpeJpZcvR2GU .Cy6jiEJ1Img9rWXyYLcu {
+  color: var(--quark-style-white-fixed-color, #fff);
+  background-color: var(--quark-style-sea-blue-color, #4D80FF);
+  margin-right: 10px;
+  border: 1px solid var(--quark-style-gray-10-color, rgba(6, 10, 38, 0.06));
+}
+.gIOr8TrinpeJpZcvR2GU .xpbRejsm0eR6Dn7c3bns {
+  border-radius: 8px;
+  letter-spacing: 0;
+  line-height: 20px;
+  font-weight: 400;
+  font-size: 14px;
+  width: 52px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+.Vlxa4Kh4FEGi21wPA3mp {
+  opacity: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--quark-style-white-color, #fff);
+  border: 1px solid var(--quark-style-gray-10-color, rgba(6, 10, 38, 0.06));
+  border-radius: 14px;
+  box-shadow: 0 2px 8px -4px var(--quark-style-gray-30-fixed-color, rgba(6, 10, 38, 0.24));
+}
+.DeE9HvAwSPPPzXjqEAsR {
+  width: 100%;
+  height: 100%;
+}
+.ZUxoshW0LvxaZSZdSZKw {
+  height: 13px;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  background: transparent;
+  z-index: 9;
+  left: 0;
+}
+.wdPIYyTqcyCUy7IduMTQ {
+  position: absolute;
+  background-color: transparent;
+  bottom: 0;
+  left: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* ！！！切勿直接改动该文件，该文件由 generator.ts 自动生成！！！ */
+/* !!! DONT MODIFY THIS FILE DIRECTLY, THIS FILE IS GENERATED BY generator.ts AUTOMATICALLY !!! */
+._uFhnlsdwLItTwVOo4VW {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  visibility: visible !important;
+  z-index: 2147483647 !important;
+}
+
+</style><div><div class="_uFhnlsdwLItTwVOo4VW"><div class="e3zH6k66lhwQmue02OIo" style="display: block; transform: translateX(70.625vw) translateY(0.870511vh) scale(1) translateZ(0px);"><div class="Vlxa4Kh4FEGi21wPA3mp" id="qk-launcher-wrap" style="display: none; width: 540px; height: 298px;"><div class="DeE9HvAwSPPPzXjqEAsR"><iframe class="wWdv12BtYwZDhJc5qsT_" id="qk-launcher" name="launcher" src="chrome-extension://nmaekpmealpjglikpijiegglabclhefp/qk-launcher.html" allow="clipboard-write"></iframe></div><div class="ZUxoshW0LvxaZSZdSZKw" id="drag-hot"></div><div class="wdPIYyTqcyCUy7IduMTQ"></div></div></div></div></div></template></qk-ai-extension></body><div id="saladict" style="font-size: 0px; width: 0px; height: 0px;"><template shadowrootmode="closed"><style><style data-emotion="saladict" data-s=""></style><style data-emotion="saladict-global" data-s=""></style></style><div><div class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation4 saladict-1tpqwxb" style="--Paper-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12); opacity: 1; position: fixed; left: 810px; top: 238.5px; z-index: 2147483647; display: none; border-radius: 20px;"><div style="touch-action: none;"><div class="MuiBox-root saladict-0" style="cursor: move;"><div class="MuiStack-root saladict-1xanggh"><div class="MuiStack-root saladict-1yae3jf"><div class="MuiTypography-root MuiTypography-body1 saladict-uuml30">沙拉翻译</div></div><button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium saladict-dunids" tabindex="0" type="button"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium saladict-vcryad" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg></button></div><hr class="MuiDivider-root MuiDivider-fullWidth saladict-v15tjg"></div></div><div></div></div><div style="opacity: 0.6; position: fixed; left: -20px; top: 624px; z-index: 2147483647; display: block; border-radius: 20px;"><div style="touch-action: none;"><div id="immersiveTranslator"><div id="immersiveTranslator_fab" style="position: relative;"><button class="MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab-primary MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab-primary saladict-11zbdur" tabindex="0" type="button"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium saladict-1jfx6pf" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"></path></svg></button><svg width="11" height="11" viewBox="0 0 11 11" fill="none" style="display: none; position: absolute; z-index: 1999; bottom: 0px; left: auto; right: 0px;"><title>Checkmark Icon</title><circle cx="5.5" cy="5.5" r="5.5" fill="#68CD52"></circle><path d="M1.40857 5.87858L2.24148 5.18962L4.15344 6.64214C4.15344 6.64214 6.33547 4.15566 9.00658 2.48145L9.32541 2.87514C9.32541 2.87514 6.28665 5.55844 4.71735 9.07881L1.40857 5.87858Z" fill="white"></path></svg></div><div id="immersiveTranslator_settings" style="margin-top: 10px; display: none;"><button class="MuiButtonBase-root MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab-primary MuiFab-root MuiFab-circular MuiFab-sizeSmall MuiFab-primary saladict-11zbdur" tabindex="0" type="button"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium saladict-1jfx6pf" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"></path></svg></button></div></div></div><div></div></div></div></template></div></html>
